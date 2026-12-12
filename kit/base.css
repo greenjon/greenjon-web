@@ -1,0 +1,85 @@
+/* Shared layout for greenjon.com and its project sites, after the Folkbox site. Layout only: colors come from
+   each site's assets/css/site.css, which sets these variables (and may add its own rules after this file):
+     --bg --panel --line --text --muted   page, card, border, body text, secondary text
+     --accent --accent-hi --on-accent     links and highlights, their hover, text drawn on an accent fill
+   and may override --radius and --font. Set color-scheme there too. */
+:root {
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; font-size: 17px; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hi); }
+:focus-visible { outline: 3px solid var(--accent-hi); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+code { background: var(--panel); border: 1px solid var(--line); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.92em; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.4em; text-align: center; }
+h3 { color: var(--accent); margin: 0 0 0.4em; font-size: 1.15rem; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 10; }
+
+/* Web ring strip: the same on every site, above the site's own header. */
+.ring { background: var(--panel); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; }
+.ring-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding-block: 5px; }
+.ring a { color: var(--muted); text-decoration: none; }
+.ring a:hover { color: var(--accent-hi); text-decoration: underline; }
+.ring-home { font-weight: 700; }
+.ring-home::before { content: "["; }
+.ring-home::after { content: "]"; }
+.ring-nav { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Site header */
+.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 3px solid var(--accent); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800;
+  font-size: 1.2rem; flex-shrink: 0; }
+.brand img { border-radius: 7px; }
+.site-nav { display: flex; gap: 22px; align-items: center; overflow-x: auto; padding-block: 8px; }
+.site-nav a { color: var(--text); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.site-nav a:hover { color: var(--accent); }
+.nav-cta { background: var(--accent); color: var(--on-accent) !important; padding: 6px 14px; border-radius: 999px; }
+
+/* Hero */
+.hero { padding: 48px 0 24px; text-align: center; }
+.hero h1 { margin: 0 auto 24px; max-width: 900px; }
+.lede { font-size: 1.25rem; max-width: 720px; margin: 0 auto 28px; }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.fineprint { color: var(--muted); font-size: 0.92rem; margin-top: 18px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px; font-weight: 700;
+  text-decoration: none; border: 2px solid var(--accent); color: var(--accent); }
+.btn:hover { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); color: var(--accent-hi); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); color: var(--on-accent); }
+
+/* Sections and cards */
+.section { padding: 64px 0; border-top: 1px solid var(--line); }
+.section-lede { text-align: center; color: var(--muted); font-size: 1.1rem; margin: 0 auto 36px; max-width: 640px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.grid.single { grid-template-columns: 1fr; max-width: 640px; margin: 28px auto 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 22px; }
+.card p { margin: 0 0 0.8em; }
+.card p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.site-footer { padding: 36px 0; border-top: 3px solid var(--accent); color: var(--muted); font-size: 0.92rem; text-align: center; }
+.footer-inner p { margin: 0.4em 0; }
+
+.notfound { padding: 120px 24px; text-align: center; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .site-nav { gap: 14px; }
+  .hero { padding-top: 28px; }
+  .lede { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

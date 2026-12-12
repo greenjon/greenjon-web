@@ -1,0 +1,16 @@
+/* greenjon.com theme: near-black and green. Layout is in assets/kit/base.css. */
+:root {
+  --bg: #0b0d0b;
+  --panel: #151915;
+  --line: #263026;
+  --text: #e8ece8;
+  --muted: #a3ada3;
+  --accent: #4ade80;
+  --accent-hi: #86efac;
+  --on-accent: #052e12;
+  color-scheme: dark;
+}
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); }
+.smile { color: var(--accent); }
+.card h3 { font-size: 1.3rem; }
+.card-links { font-weight: 600; }

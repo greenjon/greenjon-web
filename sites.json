@@ -1,0 +1,28 @@
+[
+  {
+    "id": "liquid-lsd",
+    "name": "Liquid LSD",
+    "host": "liquid-lsd.greenjon.com",
+    "github": "https://github.com/greenjon/liquid-lsd",
+    "blurb": "A cross-platform VJ deck: ISF generators and FX you control with audio, MIDI, OSC, LFOs, sequencers and more. Melting hearts, brains and eyeballs since 2026."
+  },
+  {
+    "id": "folkbox",
+    "name": "Folkbox",
+    "host": "folkbox.greenjon.com",
+    "github": "https://github.com/greenjon/folkbox",
+    "blurb": "A free Android music player built on Rockbox's codecs, sound processing and settings: gapless playback, EQ, crossfeed, ReplayGain and a tag database. No ads, no tracking, no network access."
+  },
+  {
+    "id": "twistfreely",
+    "name": "TwistFreely",
+    "github": "https://github.com/greenjon/twistfreely",
+    "blurb": "An open-source, clean-room firmware for the DJ TechTools MIDI Fighter Twister, with a documented clean-room process and a hardware interface spec. Work in progress."
+  },
+  {
+    "id": "spazradio",
+    "name": "SPAZ Radio",
+    "github": "https://github.com/greenjon/spazradio",
+    "blurb": "An unofficial Android player for the spaz.radio stream, with an audio-reactive Lissajous display, chat and the 4000 archived shows. In English, Spanish, French and German. Also on Google Play."
+  }
+]

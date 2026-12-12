@@ -1,0 +1,17 @@
+# Deploys this repo (a built project site) to GitHub Pages on every push to main.
+# Written by greenjon-web's kit/publish_site.sh: edit it there, not here.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: greenjon/greenjon-web/.github/workflows/pages.yml@main

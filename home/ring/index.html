@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>greenjon.com web ring</title>
+  <link rel="stylesheet" href="/assets/kit/base.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    // The ring hub: every site's ring strip links here with ?from=<its id>&go=prev|next|random.
+    // The ring is sites.json's sites that have a host, in that order; build_home.py fills it in.
+    (function () {
+      var ring = {{RING_JSON}};
+      var q = new URLSearchParams(location.search);
+      var i = ring.findIndex(function (s) { return s.id === q.get("from"); });  // -1 when coming from the hub
+      var n = ring.length, j;
+      if (q.get("go") === "next") j = (i + 1) % n;
+      else if (q.get("go") === "prev") j = i < 0 ? n - 1 : (i - 1 + n) % n;
+      else if (q.get("go") === "random") {
+        j = Math.floor(Math.random() * (i < 0 || n < 2 ? n : n - 1));
+        if (i >= 0 && n > 1 && j >= i) j++;  // never the site you came from
+      }
+      location.replace(j === undefined || !n ? "/#projects" : "https://" + ring[j].host + "/");
+    })();
+  </script>
+</head>
+<body>
+  <main class="container narrow notfound">
+    <h1>greenjon.com web ring</h1>
+    <p>Taking you to the next site&hellip; If nothing happens, pick one from <a href="/#projects">all projects</a>.</p>
+  </main>
+</body>
+</html>
