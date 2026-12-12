@@ -22,6 +22,16 @@ done
 BUILT="$1" SITE_REPO="$2" GIT_URL="$3"
 [ -f "$BUILT/index.html" ] && [ -f "$BUILT/CNAME" ] || { echo "$BUILT is not a built site (no index.html or CNAME)" >&2; exit 1; }
 
+# Pushes go over a connection that can be flaky: retry, a minute apart.
+retry() {
+  local n=1
+  until "$@"; do
+    [ "$n" -ge 30 ] && { echo "giving up after $n tries: $*" >&2; return 1; }
+    echo "$(date +%T) attempt $n failed, retrying in 60 s: $* ..." >&2
+    n=$((n + 1)); sleep 60
+  done
+}
+
 if [ ! -d "$SITE_REPO/.git" ]; then
   git clone "$GIT_URL" "$SITE_REPO"
 fi
@@ -36,10 +46,10 @@ if [ "$SQUASH" = 1 ]; then
   git add -A
   git commit -q -m "Site $(date +%F)"
   git branch -M main
-  git push --force origin main
+  retry git push --force origin main
 else
   git add -A
   if git diff --cached --quiet; then echo "Site unchanged."; exit 0; fi
   git commit -q -m "Site $(date +%F)"
-  git push origin main
+  retry git push origin main
 fi

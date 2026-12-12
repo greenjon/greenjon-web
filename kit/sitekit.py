@@ -38,9 +38,9 @@ class Site:
     id: str | None
     name: str
     host: str
-    nav: list[tuple[str, str]] = field(default_factory=list)  # (label, href), the site's own nav
+    nav: list[tuple[str, str]] = field(default_factory=list)  # (label, href), the site's own nav; root-relative (/#features) on sites with subpages
     cta: tuple[str, str] | None = None  # (label, href), drawn as a button at the end of the nav
-    icon: str | None = "assets/images/icon.png"  # 32px brand icon, relative to the page; None for text only
+    icon: str | None = "assets/images/icon.png"  # 32px brand icon, relative to the page (root-relative on sites with subpages); None for text only
     footer: str = ""  # HTML paragraphs shown above the shared last footer line
 
     def __post_init__(self) -> None:
@@ -80,7 +80,7 @@ def header_html(site: Site) -> str:
     nav = "\n        ".join(links)
     return f"""<header class="site-header">
     <div class="container header-inner">
-      <a href="./" class="brand">{icon}<span>{html.escape(site.name)}</span></a>
+      <a href="/" class="brand">{icon}<span>{html.escape(site.name)}</span></a>
       <nav class="site-nav" aria-label="{html.escape(site.name)}">
         {nav}
       </nav>
