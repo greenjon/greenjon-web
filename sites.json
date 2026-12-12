@@ -25,5 +25,12 @@
     "host": "spazradio.greenjon.com",
     "github": "https://github.com/greenjon/spazradio",
     "blurb": "An unofficial Android player for SPAZ.Radio: the live stream, thousands of archived shows, the schedule, chat and Liquid LSD audio-reactive visuals. In English, Spanish, French and German. Also on Google Play."
+  },
+  {
+    "id": "blotter",
+    "name": "Blotter",
+    "host": "blotter.greenjon.com",
+    "github": "https://github.com/greenjon/blotter",
+    "blurb": "Projection mapping for Linux, macOS and Windows: warp images, videos and cameras onto real surfaces, play scenes live from MIDI, OSC or a phone, and leave it running unattended. Early, in testing."
   }
 ]
