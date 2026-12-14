@@ -55,7 +55,7 @@ Every build uses whatever version of this repo is checked out. After changing th
 
 1. Add the project to `sites.json`, with its `host`, and push this repo.
 2. In the project, add `website/templates/index.html`, `website/assets/css/site.css`, `scripts/build_website.py`
-   and `scripts/publish_site.sh`, starting from Folkbox's (in `slopbox/`).
+   and `scripts/publish_site.sh`, starting from Folkbox's (in `folkbox/`).
 3. Create the public repo `greenjon/<project>-site` and run the project's `publish_site.sh`.
 4. In that repo's Settings › Pages, set Source to GitHub Actions and the custom domain to `<project>.greenjon.com`.
 5. DNS at NearlyFreeSpeech: `CNAME <project> greenjon.github.io`.
